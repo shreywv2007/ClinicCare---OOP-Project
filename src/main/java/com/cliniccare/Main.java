@@ -2,6 +2,8 @@ package com.cliniccare;
 
 import com.cliniccare.dao.AppointmentDAO;
 import com.cliniccare.dao.PatientDAO;
+import com.cliniccare.dao.DoctorDAO;
+import com.cliniccare.dao.BillDAO;
 import com.cliniccare.database.DatabaseInitializer;
 import com.cliniccare.exceptions.ClinicCareException;
 import com.cliniccare.model.Appointment;
@@ -30,7 +32,8 @@ public class Main {
                 System.out.println("Pending appointments: " + data.pendingAppointments());
                 System.out.println("Completed appointments: " + data.completedAppointments());
                 System.out.println("Total patients: " + data.totalPatients());
-                System.out.println("Doctor and billing totals: awaiting integration");
+                System.out.println("Active doctors: " + data.activeDoctors());
+                System.out.println("Pending payments: " + data.pendingPayments());
                 System.out.println("MEMBER 6 STAGE 2 DATABASE READ PASSED");
                 return;
             }
@@ -74,7 +77,12 @@ public class Main {
         todayAppointments.sort(Comparator.comparing(Appointment::getAppointmentTime)
                 .thenComparingInt(Appointment::getAppointmentId));
         // null represents unavailable metrics, never a fabricated zero.
-        return new DashboardPanel.Summary(today, new PatientDAO().findAll().size(), null, pending, completed, null,
+        return new DashboardPanel.Summary(today,
+                new PatientDAO().findAll().size(),
+                (int) new DoctorDAO().findAll().stream()
+                    .filter(doctor -> doctor.isActive()).count(),
+                pending, completed,
+                new BillDAO().countPendingBills(),
                 List.copyOf(todayAppointments));
     }
 
