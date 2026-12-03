@@ -21,6 +21,9 @@ public class MainFrame extends JFrame {
     private final Map<String, JButton> navigation = new LinkedHashMap<>();
     private final DashboardPanel dashboard;
     private final PatientPanel patients;
+    private final DoctorPanel doctors;
+    private final AppointmentPanel appointments;
+    private final BillingPanel billing;
 
     public MainFrame(DashboardPanel.SummaryLoader loader) {
         super("ClinicCare | Clinic Management");
@@ -36,9 +39,12 @@ public class MainFrame extends JFrame {
         // Temporary pages are clearly marked. No teammate classes are duplicated.
         patients = new PatientPanel();
         content.add(patients, "Patients");
-        content.add(waitingPage("Doctors", "Doctor module not integrated yet."), "Doctors");
-        content.add(waitingPage("Appointments", "Appointment screen requires patient and doctor modules."), "Appointments");
-        content.add(waitingPage("Billing", "Billing module not integrated yet."), "Billing");
+        doctors = new DoctorPanel();
+        content.add(doctors, "Doctors");
+        appointments = new AppointmentPanel();
+        content.add(appointments, "Appointments");
+        billing = new BillingPanel(new com.cliniccare.dao.BillDAO(), new com.cliniccare.dao.PatientDAO(), new com.cliniccare.dao.DoctorDAO(), new com.cliniccare.dao.AppointmentDAO());
+        content.add(billing, "Billing");
         add(createSidebar(), BorderLayout.WEST);
         add(content, BorderLayout.CENTER);
         showPage("Dashboard");
@@ -99,6 +105,12 @@ public class MainFrame extends JFrame {
             dashboard.refreshData();
         } else if ("Patients".equals(page)) {
             patients.refresh();
+        } else if ("Doctors".equals(page)) {
+            doctors.refresh();
+        } else if ("Appointments".equals(page)) {
+            appointments.refreshData();
+        } else if ("Billing".equals(page)) {
+            billing.refreshData();
         }
     }
 

@@ -65,7 +65,7 @@ public class DashboardPanel extends JPanel {
         JLabel title = new JLabel("Dashboard");
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 28));
         title.setForeground(NAVY);
-        JLabel subtitle = new JLabel("Clinic activity overview | Integration in progress");
+        JLabel subtitle = new JLabel("Clinic activity overview");
         subtitle.setForeground(MUTED);
         heading.add(title);
         heading.add(subtitle);
@@ -177,7 +177,7 @@ public class DashboardPanel extends JPanel {
                     : data.todayAppointments().size() + " appointment(s), sorted by time.");
             updateStatus.setForeground(MUTED);
             updateStatus.setText("Last refreshed at " + LocalTime.now().format(TIME)
-                    + " | — means awaiting module integration.");
+                    + " | — means data unavailable.");
         } catch (ClinicCareException | RuntimeException ex) {
             // Never show zero or old counts as if a failed database read succeeded.
             for (JLabel label : new JLabel[]{totalPatients, activeDoctors, todayCount,
